@@ -1,0 +1,190 @@
+/* Import color palette to ensure CSS custom properties are available */
+@import '../../colors.css';
+
+/* Base card styles */
+.card {
+  border-radius: var(--radius-md);
+  border: 1px solid;
+  box-shadow: var(--shadow-base);
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
+}
+
+.card-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title {
+  font-weight: 600;
+  margin-bottom: var(--spacing-1);
+}
+
+.card-message {
+  line-height: 1.5;
+}
+
+.card-custom {
+  margin-top: var(--spacing-2);
+}
+
+.card-dismiss {
+  position: absolute;
+  top: var(--spacing-3);
+  right: var(--spacing-3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-1);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  opacity: 0.7;
+  transition: var(--transition-base);
+}
+
+.card-dismiss:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.card-dismiss:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Size variants */
+.card-sm {
+  font-size: 14px;
+}
+
+.card-sm .card-content {
+  padding: var(--spacing-3);
+  gap: var(--spacing-2);
+}
+
+.card-sm .card-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.card-sm .card-title {
+  font-size: 14px;
+}
+
+.card-sm .card-message {
+  font-size: 13px;
+}
+
+.card-md {
+  font-size: 16px;
+}
+
+.card-md .card-content {
+  padding: var(--spacing-4);
+  gap: var(--spacing-3);
+}
+
+.card-md .card-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.card-md .card-title {
+  font-size: 16px;
+}
+
+.card-md .card-message {
+  font-size: 14px;
+}
+
+.card-lg {
+  font-size: 18px;
+}
+
+.card-lg .card-content {
+  padding: var(--spacing-5);
+  gap: var(--spacing-4);
+}
+
+.card-lg .card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.card-lg .card-title {
+  font-size: 18px;
+}
+
+.card-lg .card-message {
+  font-size: 16px;
+}
+
+/* Type variants */
+.card-success {
+  background-color: var(--color-card-success-bg);
+  border-color: var(--color-card-success-border);
+  color: var(--color-card-success-text);
+}
+
+.card-success .card-icon {
+  color: var(--color-card-success-icon);
+}
+
+.card-error {
+  background-color: var(--color-card-error-bg);
+  border-color: var(--color-card-error-border);
+  color: var(--color-card-error-text);
+}
+
+.card-error .card-icon {
+  color: var(--color-card-error-icon);
+}
+
+.card-warning {
+  background-color: var(--color-card-warning-bg);
+  border-color: var(--color-card-warning-border);
+  color: var(--color-card-warning-text);
+}
+
+.card-warning .card-icon {
+  color: var(--color-card-warning-icon);
+}
+
+.card-info {
+  background-color: var(--color-card-info-bg);
+  border-color: var(--color-card-info-border);
+  color: var(--color-card-info-text);
+}
+
+.card-info .card-icon {
+  color: var(--color-card-info-icon);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .card-content {
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+  
+  .card-dismiss {
+    position: static;
+    align-self: flex-end;
+    margin-top: var(--spacing-2);
+  }
+} 

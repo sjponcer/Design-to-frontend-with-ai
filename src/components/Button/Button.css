@@ -1,0 +1,123 @@
+/* Import color palette to ensure CSS custom properties are available */
+@import '../../colors.css';
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-base);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-base);
+  border: 1px solid transparent;
+  position: relative;
+  font-family: inherit;
+  text-decoration: none;
+  outline: none;
+  user-select: none;
+}
+
+.ui-button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ui-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.ui-button--sm {
+  padding: var(--spacing-1) var(--spacing-3);
+  font-size: 14px;
+  height: 32px;
+}
+
+.ui-button--md {
+  padding: var(--spacing-2) var(--spacing-4);
+  font-size: 16px;
+  height: 40px;
+}
+
+.ui-button--lg {
+  padding: var(--spacing-3) var(--spacing-6);
+  font-size: 18px;
+  height: 48px;
+}
+
+/* Variants */
+.ui-button--primary {
+  background-color: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+  border-color: var(--color-button-primary-border);
+}
+
+.ui-button--primary:hover:not(:disabled) {
+  background-color: var(--color-button-primary-bg-hover);
+  border-color: var(--color-button-primary-border-hover);
+}
+
+.ui-button--secondary {
+  background-color: var(--color-button-secondary-bg);
+  color: var(--color-button-secondary-text);
+  border-color: var(--color-button-secondary-border);
+}
+
+.ui-button--secondary:hover:not(:disabled) {
+  background-color: var(--color-button-secondary-bg-hover);
+  border-color: var(--color-button-secondary-border-hover);
+}
+
+.ui-button--outline {
+  background-color: var(--color-button-outline-bg);
+  color: var(--color-button-outline-text);
+  border-color: var(--color-button-outline-border);
+}
+
+.ui-button--outline:hover:not(:disabled) {
+  background-color: var(--color-button-outline-bg-hover);
+  color: var(--color-button-outline-text-hover);
+  border-color: var(--color-button-outline-border-hover);
+}
+
+.ui-button--ghost {
+  background-color: var(--color-button-ghost-bg);
+  color: var(--color-button-ghost-text);
+  border-color: var(--color-button-ghost-border);
+}
+
+.ui-button--ghost:hover:not(:disabled) {
+  background-color: var(--color-button-ghost-bg-hover);
+  color: var(--color-button-ghost-text-hover);
+  border-color: var(--color-button-ghost-border-hover);
+}
+
+/* Full width */
+.ui-button--full-width {
+  width: 100%;
+}
+
+/* Loading state */
+.ui-button--loading {
+  pointer-events: none;
+}
+
+.ui-button__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+.ui-button__content--loading {
+  opacity: 0.7;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+} 

@@ -1,0 +1,413 @@
+{
+  "libraryName": "@your-org/ui-library",
+  "version": "1.0.0",
+  "description": "A modern React UI component library built with TypeScript, designed for easy integration and customization.",
+  "aiAgentGuide": {
+    "purpose": "This guide provides comprehensive component usage information for AI agents implementing this library",
+    "lastUpdated": "2024-01-01",
+    "components": {
+      "AlertToast": {
+        "component": "AlertToast",
+        "description": "A toast notification component for displaying temporary alerts and messages with semantic colors and icons",
+        "props": {
+          "type": {
+            "type": "'success' | 'warning' | 'danger' | 'info'",
+            "default": "'info'",
+            "description": "The type of alert toast which determines the color scheme and icon"
+          },
+          "message": {
+            "type": "string",
+            "description": "The message content of the toast"
+          },
+          "children": {
+            "type": "React.ReactNode",
+            "description": "Custom content for the toast (alternative to message)"
+          },
+          "dismissible": {
+            "type": "boolean",
+            "default": "false",
+            "description": "Whether the toast can be dismissed"
+          },
+          "onDismiss": {
+            "type": "() => void",
+            "description": "Callback when the toast is dismissed"
+          },
+          "size": {
+            "type": "'sm' | 'md' | 'lg'",
+            "default": "'md'",
+            "description": "The size of the toast"
+          },
+          "showIcon": {
+            "type": "boolean",
+            "default": "true",
+            "description": "Whether to show the type-specific icon"
+          },
+          "className": {
+            "type": "string",
+            "description": "Additional CSS classes"
+          }
+        },
+        "examples": {
+          "basic": "<AlertToast \n  type=\"success\"\n  message=\"Success! Your action was completed successfully.\"\n/>",
+          "types": "<AlertToast type=\"success\" message=\"Success!\" />\n<AlertToast type=\"warning\" message=\"Warning!\" />\n<AlertToast type=\"danger\" message=\"Danger!\" />\n<AlertToast type=\"info\" message=\"Info!\" />",
+          "dismissible": "<AlertToast \n  type=\"info\"\n  message=\"You have a new notification\"\n  dismissible\n  onDismiss={() => console.log('Toast dismissed')}\n/>",
+          "sizes": "<AlertToast type=\"success\" message=\"Small\" size=\"sm\" />\n<AlertToast type=\"warning\" message=\"Medium\" size=\"md\" />\n<AlertToast type=\"danger\" message=\"Large\" size=\"lg\" />",
+          "custom": "<AlertToast type=\"success\">\n  <div>\n    <strong>Custom Content</strong>\n    <p>You can add any custom content here.</p>\n  </div>\n</AlertToast>",
+          "withoutIcon": "<AlertToast \n  type=\"success\"\n  message=\"Toast without icon\"\n  showIcon={false}\n/>"
+        },
+        "bestPractices": [
+          "Use appropriate toast types to match the message purpose (success, warning, danger, info)",
+          "Provide clear, concise messages that users can quickly understand",
+          "Use dismissible toasts for notifications that users can close",
+          "Implement proper onDismiss handlers for dismissible toasts",
+          "Use custom children for complex toast content",
+          "Choose appropriate sizes based on content importance",
+          "Use toasts sparingly to avoid overwhelming the interface"
+        ],
+        "commonMistakes": [
+          "Using wrong toast type for the message context",
+          "Making all toasts dismissible when not necessary",
+          "Not implementing onDismiss handler for dismissible toasts",
+          "Using toasts for persistent information (use Card component instead)",
+          "Not providing meaningful messages",
+          "Overusing toasts which can create notification fatigue"
+        ]
+      },
+      "Button": {
+        "component": "Button",
+        "description": "A versatile button component with multiple variants, sizes, and states",
+        "props": {
+          "variant": {
+            "type": "'primary' | 'secondary' | 'outline' | 'ghost'",
+            "default": "'primary'",
+            "description": "Visual style variant of the button"
+          },
+          "size": {
+            "type": "'sm' | 'md' | 'lg'",
+            "default": "'md'",
+            "description": "Size of the button"
+          },
+          "fullWidth": {
+            "type": "boolean",
+            "default": "false",
+            "description": "Whether button takes full width of container"
+          },
+          "loading": {
+            "type": "boolean",
+            "default": "false",
+            "description": "Shows loading spinner and disables interaction"
+          },
+          "disabled": {
+            "type": "boolean",
+            "default": "false",
+            "description": "Disables the button"
+          },
+          "children": {
+            "type": "React.ReactNode",
+            "required": true,
+            "description": "Button content"
+          },
+          "className": {
+            "type": "string",
+            "description": "Additional CSS classes"
+          }
+        },
+        "examples": {
+          "basic": "<Button>Click me</Button>",
+          "variants": "<Button variant=\"primary\">Primary</Button>\n<Button variant=\"secondary\">Secondary</Button>\n<Button variant=\"outline\">Outline</Button>\n<Button variant=\"ghost\">Ghost</Button>",
+          "sizes": "<Button size=\"sm\">Small</Button>\n<Button size=\"md\">Medium</Button>\n<Button size=\"lg\">Large</Button>",
+          "states": "<Button loading>Loading...</Button>\n<Button disabled>Disabled</Button>",
+          "fullWidth": "<Button fullWidth>Full Width Button</Button>"
+        },
+        "bestPractices": [
+          "Use primary variant for main actions, secondary for less important actions",
+          "Use loading state for async operations to provide user feedback",
+          "Provide meaningful button text that describes the action",
+          "Use fullWidth sparingly, mainly in forms or mobile layouts",
+          "Combine with icons for better UX when appropriate"
+        ],
+        "commonMistakes": [
+          "Using multiple primary buttons in the same context",
+          "Not handling loading states for async operations",
+          "Using vague button text like 'Click here' or 'Submit'",
+          "Overusing fullWidth buttons in desktop layouts"
+        ]
+      },
+      "Select": {
+        "component": "Select",
+        "description": "A customizable select dropdown component with options, labels, and validation",
+        "props": {
+          "options": {
+            "type": "SelectOption[]",
+            "required": true,
+            "description": "Array of options with value, label, and optional disabled flag"
+          },
+          "size": {
+            "type": "'sm' | 'md' | 'lg'",
+            "default": "'md'",
+            "description": "Size of the select input"
+          },
+          "label": {
+            "type": "string",
+            "description": "Label text displayed above the select"
+          },
+          "helperText": {
+            "type": "string",
+            "description": "Helper text displayed below the select"
+          },
+          "error": {
+            "type": "string",
+            "description": "Error message to display (overrides helperText)"
+          },
+          "placeholder": {
+            "type": "string",
+            "description": "Placeholder text when no option is selected"
+          },
+          "disabled": {
+            "type": "boolean",
+            "default": "false",
+            "description": "Disables the select input"
+          },
+          "className": {
+            "type": "string",
+            "description": "Additional CSS classes"
+          }
+        },
+        "examples": {
+          "basic": "const options = [\n  { value: 'option1', label: 'Option 1' },\n  { value: 'option2', label: 'Option 2' },\n  { value: 'option3', label: 'Option 3' }\n];\n\n<Select options={options} placeholder=\"Choose an option\" />",
+          "withLabel": "<Select \n  options={options}\n  label=\"Country\"\n  placeholder=\"Select your country\"\n  helperText=\"This will be used for shipping\"\n/>",
+          "withValidation": "<Select \n  options={options}\n  label=\"Required Field\"\n  error=\"This field is required\"\n  placeholder=\"Please select an option\"\n/>",
+          "sizes": "<Select options={options} size=\"sm\" label=\"Small\" />\n<Select options={options} size=\"md\" label=\"Medium\" />\n<Select options={options} size=\"lg\" label=\"Large\" />",
+          "controlled": "const [value, setValue] = useState('');\n\n<Select \n  options={options}\n  value={value}\n  onChange={(e) => setValue(e.target.value)}\n  label=\"Controlled Select\"\n/>"
+        },
+        "bestPractices": [
+          "Always provide meaningful labels for accessibility",
+          "Use placeholder text to guide users on what to select",
+          "Group related options together in the options array",
+          "Disable options that are not currently available rather than hiding them",
+          "Provide helper text to clarify what the selection affects",
+          "Use controlled components for form validation and state management"
+        ],
+        "commonMistakes": [
+          "Not providing a label (impacts accessibility)",
+          "Using generic option labels like 'Option 1', 'Option 2'",
+          "Not handling the disabled state for unavailable options",
+          "Forgetting to provide a placeholder for better UX",
+          "Not implementing proper error handling and validation"
+        ]
+      },
+      "TextInput": {
+        "component": "TextInput",
+        "description": "A flexible text input component with labels, validation, and icon support",
+        "props": {
+          "label": {
+            "type": "string",
+            "description": "Label text displayed above the input"
+          },
+          "error": {
+            "type": "string",
+            "description": "Error message to display (overrides helperText)"
+          },
+          "helperText": {
+            "type": "string",
+            "description": "Helper text displayed below the input"
+          },
+          "size": {
+            "type": "'sm' | 'md' | 'lg'",
+            "default": "'md'",
+            "description": "Size of the input"
+          },
+          "fullWidth": {
+            "type": "boolean",
+            "default": "false",
+            "description": "Whether input takes full width of container"
+          },
+          "startIcon": {
+            "type": "React.ReactNode",
+            "description": "Icon displayed at the start of the input"
+          },
+          "endIcon": {
+            "type": "React.ReactNode",
+            "description": "Icon displayed at the end of the input"
+          },
+          "className": {
+            "type": "string",
+            "description": "Additional CSS classes"
+          }
+        },
+        "examples": {
+          "basic": "<TextInput \n  label=\"Email\"\n  placeholder=\"Enter your email\"\n  type=\"email\"\n/>",
+          "withValidation": "<TextInput \n  label=\"Password\"\n  type=\"password\"\n  error=\"Password must be at least 8 characters\"\n  placeholder=\"Enter your password\"\n/>",
+          "withIcons": "<TextInput \n  label=\"Search\"\n  placeholder=\"Search...\"\n  startIcon={<SearchIcon />}\n  endIcon={<ClearIcon />}\n/>",
+          "sizes": "<TextInput size=\"sm\" label=\"Small\" />\n<TextInput size=\"md\" label=\"Medium\" />\n<TextInput size=\"lg\" label=\"Large\" />",
+          "types": "<TextInput type=\"email\" label=\"Email\" />\n<TextInput type=\"password\" label=\"Password\" />\n<TextInput type=\"number\" label=\"Age\" />\n<TextInput type=\"tel\" label=\"Phone\" />"
+        },
+        "bestPractices": [
+          "Always provide labels for accessibility",
+          "Use appropriate input types (email, password, tel, etc.)",
+          "Provide helpful placeholder text",
+          "Use helper text to clarify input requirements",
+          "Implement proper validation with clear error messages",
+          "Use icons to enhance usability (search, clear, etc.)"
+        ],
+        "commonMistakes": [
+          "Not providing labels (impacts accessibility)",
+          "Using placeholder text as labels",
+          "Not using appropriate input types",
+          "Providing vague error messages",
+          "Not implementing proper form validation"
+        ]
+      },
+      "Card": {
+        "component": "Card",
+        "description": "A versatile card component for displaying different types of information with icons and actions",
+        "props": {
+          "type": {
+            "type": "'success' | 'error' | 'warning' | 'info'",
+            "required": true,
+            "description": "The type of card which determines the color scheme and default icon"
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the card"
+          },
+          "message": {
+            "type": "string",
+            "description": "The message content of the card"
+          },
+          "children": {
+            "type": "React.ReactNode",
+            "description": "Custom content for the card"
+          },
+          "dismissible": {
+            "type": "boolean",
+            "default": "false",
+            "description": "Whether the card can be dismissed"
+          },
+          "onDismiss": {
+            "type": "() => void",
+            "description": "Callback when the card is dismissed"
+          },
+          "size": {
+            "type": "'sm' | 'md' | 'lg'",
+            "default": "'md'",
+            "description": "The size of the card"
+          },
+          "showIcon": {
+            "type": "boolean",
+            "default": "true",
+            "description": "Whether to show the type-specific icon"
+          },
+          "className": {
+            "type": "string",
+            "description": "Additional CSS classes"
+          }
+        },
+        "examples": {
+          "basic": "<Card \n  type=\"success\"\n  title=\"Success!\"\n  message=\"Your operation completed successfully.\"\n/>",
+          "types": "<Card type=\"success\" title=\"Success\" message=\"Operation completed\" />\n<Card type=\"error\" title=\"Error\" message=\"Something went wrong\" />\n<Card type=\"warning\" title=\"Warning\" message=\"Please check your input\" />\n<Card type=\"info\" title=\"Info\" message=\"Here's some information\" />",
+          "dismissible": "<Card \n  type=\"info\"\n  title=\"Notification\"\n  message=\"You have a new message\"\n  dismissible\n  onDismiss={() => console.log('Card dismissed')}\n/>",
+          "sizes": "<Card type=\"info\" title=\"Small\" size=\"sm\" />\n<Card type=\"info\" title=\"Medium\" size=\"md\" />\n<Card type=\"info\" title=\"Large\" size=\"lg\" />",
+          "custom": "<Card type=\"info\" title=\"Custom Content\">\n  <div>\n    <p>You can add any custom content here.</p>\n    <button>Action Button</button>\n  </div>\n</Card>"
+        },
+        "bestPractices": [
+          "Use appropriate card types to match the content purpose",
+          "Provide clear, concise titles and messages",
+          "Use dismissible cards for notifications that users can close",
+          "Implement proper onDismiss handlers for dismissible cards",
+          "Use custom children for complex card content",
+          "Choose appropriate sizes based on content importance"
+        ],
+        "commonMistakes": [
+          "Using wrong card type for the content context",
+          "Making all cards dismissible when not necessary",
+          "Not implementing onDismiss handler for dismissible cards",
+          "Overusing large cards which can overwhelm the interface",
+          "Not providing meaningful titles and messages"
+                ]
+      }
+    },
+    "generalGuidelines": {
+      "installation": "npm install @your-org/ui-library",
+      "importPattern": "// Import specific components\nimport { AlertToast, Button, Select, TextInput, Card } from '@your-org/ui-library';\n\n// Or import everything\nimport * as UI from '@your-org/ui-library';",
+      "colorSystem": {
+        "description": "The library includes a comprehensive color palette using CSS custom properties",
+        "usage": "Colors are automatically imported when you use the library. Use CSS custom properties like var(--color-primary-500) for theming.",
+        "categories": [
+          "Primary colors (--color-primary-50 to --color-primary-900)",
+          "Semantic colors (success, warning, danger, info)",
+          "Neutral grays (--color-gray-50 to --color-gray-900)",
+          "Component aliases (--color-text-primary, --color-background-primary, etc.)"
+        ],
+        "customization": "Override CSS custom properties in your application's CSS to customize the theme",
+        "examples": {
+          "basic": "/* Use predefined colors */\n.my-component {\n  background-color: var(--color-primary-500);\n  color: var(--color-text-inverse);\n  border: 1px solid var(--color-border-primary);\n}",
+          "customization": "/* Customize the theme */\n:root {\n  --color-primary-500: #7c3aed; /* Purple theme */\n  --color-success-500: #10b981; /* Emerald success */\n}"
+        }
+      },
+      "commonPatterns": [
+        "All components accept a className prop for custom styling",
+        "Size variants are consistently sm, md, lg across all components",
+        "Form components (Select, TextInput) support label, helperText, and error props",
+        "Interactive components support disabled state",
+        "All components are fully TypeScript typed with proper interfaces",
+        "All components must have comprehensive unit tests following Button component standards",
+        "Testing must achieve minimum 90% code coverage",
+        "Tests must cover all variants, states, props, user interactions, and accessibility features",
+        "All components must use Lucide React icons from src/icons/index.ts",
+        "Never create custom SVG icons from scratch - always use the icon library"
+      ],
+      "accessibility": [
+        "All components include proper ARIA attributes",
+        "Form components are properly labeled",
+        "Focus management is handled correctly",
+        "Color contrast meets WCAG guidelines",
+        "Keyboard navigation is supported where applicable"
+      ],
+              "styling": [
+          "Components use semantic CSS class names (not BEM)",
+          "CSS custom properties can be overridden for theming",
+          "All components are responsive by default",
+          "Focus indicators follow design system standards",
+          "Hover and active states are consistently implemented",
+          "Always use appropriate semantic colors from the palette (success=green, warning=amber, danger=red, info=blue)",
+          "When exact color not available, use closest semantic equivalent from defined palette"
+        ],
+      "testing": {
+        "framework": "Vitest with @testing-library/react",
+        "setup": "Configured with jsdom environment and CSS mocking",
+        "coverageRequirement": "Minimum 90% code coverage for all components",
+        "testFileLocation": "Each component must have ComponentName.test.tsx in its directory",
+        "requiredTestCategories": [
+          "Rendering - Basic rendering, className, base classes",
+          "Variants - All component variants and their styling",
+          "Sizes - All size variants (sm, md, lg)",
+          "States - Disabled, loading, active, error states",
+          "Props - All component-specific props and combinations",
+          "Event Handling - User interactions with @testing-library/user-event",
+          "HTML Attributes - Standard HTML and ARIA attributes",
+          "Complex Scenarios - Multiple props combinations",
+          "Edge Cases - Empty content, minimal props, boundary conditions",
+          "Accessibility - Keyboard navigation, focus management, ARIA compliance"
+        ],
+        "testStructure": {
+          "organization": "Use logical describe blocks for each test category",
+          "naming": "Use descriptive test names that explain what is being tested",
+          "imports": "import { describe, it, expect, vi } from 'vitest'; import { render, screen, fireEvent } from '@testing-library/react'; import userEvent from '@testing-library/user-event';"
+        },
+        "examples": {
+          "basicTest": "it('renders with required props', () => {\n  render(<ComponentName title=\"Test\" />);\n  expect(screen.getByText('Test')).toBeInTheDocument();\n});",
+          "userInteraction": "it('handles user interactions', async () => {\n  const handleClick = vi.fn();\n  const user = userEvent.setup();\n  \n  render(<ComponentName onClick={handleClick} />);\n  await user.click(screen.getByRole('button'));\n  \n  expect(handleClick).toHaveBeenCalledTimes(1);\n});",
+          "cssClasses": "it('applies correct CSS classes', () => {\n  render(<ComponentName variant=\"primary\" size=\"lg\" />);\n  expect(screen.getByRole('...')).toHaveClass(\n    'component-name',\n    'component-name--primary', \n    'component-name--lg'\n  );\n});"
+        },
+        "commands": {
+          "watch": "npm run test",
+          "single": "npm run test:run",
+          "ui": "npm run test:ui",
+          "coverage": "npm run test:coverage"
+        },
+        "referenceExample": "See src/components/Button/Button.test.tsx for comprehensive testing standards that all components must follow"
+      }
+    }
+  }
+} 
